@@ -12,7 +12,20 @@
 </head>
 
 <body>
-    <div class="app-container glass-panel">
+    <div class="layout-shell">
+        <aside class="profile-side-panel glass-panel">
+            <div class="profile-upload-top glass-card">
+                <input id="profile-image-input" type="file" accept="image/*">
+                <img id="profile-image-preview" alt="프로필 사진">
+                <label for="profile-image-input" class="profile-upload-btn glass-btn">프로필 사진 업로드</label>
+            </div>
+            <div class="profile-side-content">
+                <h2>프로필</h2>
+                <p>좌측 패널 상단에서 이미지를 업로드하면 프로필 사진이 바로 반영됩니다.</p>
+            </div>
+        </aside>
+
+        <div class="app-container glass-panel">
 
         <!-- Screen 1: Initial Screen -->
         <div id="initial-screen" class="screen active">
@@ -159,6 +172,7 @@
             </div>
         </div>
 
+        </div>
     </div>
 
     <!-- Background Image container -->

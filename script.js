@@ -18,6 +18,11 @@ const switchModalText = document.getElementById('switch-modal-text');
 const btnTimerToggle = document.getElementById('btn-timer-toggle');
 
 const circleParticlesContainer = document.getElementById('circle-particles-container');
+const profileImageInput = document.getElementById('profile-image-input');
+const profileImagePreview = document.getElementById('profile-image-preview');
+const profileUploadTop = document.querySelector('.profile-upload-top');
+
+const PROFILE_IMAGE_STORAGE_KEY = 'profile_image_data_url';
 
 // State
 let frontTimeSec = 0; // Total front study time in seconds
@@ -253,8 +258,54 @@ themeSelect.addEventListener('change', (e) => {
     }
 });
 
+function setProfileImage(imageUrl) {
+    if (!profileImagePreview || !profileUploadTop) return;
+
+    if (!imageUrl) {
+        profileImagePreview.removeAttribute('src');
+        profileUploadTop.classList.remove('has-image');
+        return;
+    }
+
+    profileImagePreview.src = imageUrl;
+    profileUploadTop.classList.add('has-image');
+}
+
+function loadSavedProfileImage() {
+    try {
+        const savedImage = localStorage.getItem(PROFILE_IMAGE_STORAGE_KEY);
+        if (savedImage) {
+            setProfileImage(savedImage);
+        }
+    } catch (error) {
+        console.warn('Failed to load profile image:', error);
+    }
+}
+
+if (profileImageInput) {
+    profileImageInput.addEventListener('change', (event) => {
+        const [file] = event.target.files || [];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = () => {
+            const imageDataUrl = reader.result;
+            if (typeof imageDataUrl !== 'string') return;
+
+            setProfileImage(imageDataUrl);
+            try {
+                localStorage.setItem(PROFILE_IMAGE_STORAGE_KEY, imageDataUrl);
+            } catch (error) {
+                console.warn('Failed to persist profile image:', error);
+            }
+        };
+        reader.readAsDataURL(file);
+    });
+}
+
 // Init
 updateDisplays();
+loadSavedProfileImage();
 
 // ==========================================
 // Mini-Game: Makethe르페 Logic
