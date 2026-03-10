@@ -974,7 +974,7 @@ body.theme-dark .glass-select option {
 .stat .label {
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--text-secondary);
+  color: var(--text-secondary);`
   margin-bottom: 0.4rem;
 }
 
